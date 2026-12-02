@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.vscode/
+
+# Dữ liệu, mô hình, kết quả lớn: không đưa lên git
+data/raw/**
+data/interim/**
+data/processed/**
+data/external/**
+models/**
+experiments/**
+results/**
+!**/.gitkeep
+
+# Tệp tạm, không liên quan đến dự án
+.temp/
+
+# Nhật ký làm việc cá nhân, không đưa lên GitHub
+log_action/

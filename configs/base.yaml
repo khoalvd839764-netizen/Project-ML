@@ -1,0 +1,26 @@
+seed: 42
+
+data:
+  raw_path: data/raw/data.csv          # TODO: đổi sang file dữ liệu thật
+  processed_path: data/processed/dataset.csv
+  time_col: time
+  target_col: target
+
+features:
+  lags: [1, 2, 3, 4]
+  rolling_windows: [4, 12]
+
+split:                                  # chia THEO THỜI GIAN, không shuffle
+  train_end: "2015-12-31"
+  val_end: "2019-12-31"                 # phần còn lại là test
+
+model:
+  name: ridge                           # persistence | ridge | (thêm ở src/forecasting/models)
+  params:
+    alpha: 1.0
+  horizon: 1                            # dự báo trước bao nhiêu bước
+
+paths:
+  models_dir: models
+  runs_dir: experiments
+  results_dir: results

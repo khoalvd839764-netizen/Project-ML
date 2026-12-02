@@ -1,0 +1,15 @@
+numpy
+pandas
+pyyaml
+scikit-learn
+matplotlib
+joblib
+lightgbm
+shap
+earthengine-api
+requests
+pytest
+jupyterlab
+# xgboost
+# lightgbm
+# torch
