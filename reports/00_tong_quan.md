@@ -2,30 +2,30 @@
 
 **Kính gửi:** Giảng viên hướng dẫn Tăng Lê Ngọc Gia Huy  
 **Người đề xuất:** Lê Võ Đăng Khoa  
-**Ngày:** 2026-12-02  
-**Trạng thái:** đề xuất, **chờ ý kiến của thầy/cô**. Chưa huấn luyện mô hình. Đã tải IBTrACS đầy đủ và đếm sơ bộ số cơn bão; mưa và gió mới chạy thử cho một cơn bão.
+**Ngày:** 2026-12-02, cập nhật 2026-12-04  
+**Trạng thái:** đề xuất, **chờ ý kiến của thầy/cô**. Đã tải đủ dữ liệu gốc và tạo bảng mẫu cho 1998–2019. Chưa huấn luyện mô hình.
 
-Các tệp liên quan: [01_nguon_du_lieu.md](01_nguon_du_lieu.md) (nguồn dữ liệu), [02_tai_lieu_tham_khao.md](02_tai_lieu_tham_khao.md) (bài báo), [../docs/input_output.md](../docs/input_output.md) (input, output, bảng ví dụ), [../docs/mo_hinh_va_cong_nghe.md](../docs/mo_hinh_va_cong_nghe.md) (mô hình, công nghệ), [../log_action/](../log_action/) (nhật ký, kế hoạch, vấn đề cần chốt).
+Các tệp liên quan: [nguon_du_lieu.md](../docs/02_du_lieu/nguon_du_lieu.md) (nguồn dữ liệu), [tai_lieu_tham_khao.md](../docs/05_tham_khao/tai_lieu_tham_khao.md) (bài báo), [../docs/04_bai_toan_va_mo_hinh/input_output.md](../docs/04_bai_toan_va_mo_hinh/input_output.md) (input, output, bảng ví dụ), [../docs/04_bai_toan_va_mo_hinh/mo_hinh_va_danh_gia.md](../docs/04_bai_toan_va_mo_hinh/mo_hinh_va_danh_gia.md) (mô hình, công nghệ), [../log_action/](../log_action/) (nhật ký, kế hoạch, vấn đề cần chốt).
 
 ## Tổng kết hướng đi hiện tại của dự án
 
 Đây là hướng đi em đề xuất, tóm tắt để thầy/cô nắm nhanh. Chi tiết ở các mục bên dưới.
 
-- **Đề tài:** học máy dự báo mức nguy hiểm do bão theo từng tỉnh ở Việt Nam. Khi bão vào đất liền, mô hình cho biết tỉnh nào có xác suất cao nhất bị **mưa rất to** (kết quả chính) và **gió giật mạnh** (kết quả phụ), rồi xếp hạng các tỉnh. Em dự báo **mức nguy hiểm**, chưa dự báo thiệt hại (nhà đổ, người chết).
-- **Cách dự báo:** **cập nhật liên tục theo vị trí cơn bão**. Cứ sau 6 giờ kể từ lúc bão vào bờ, em dự báo lại 24 giờ tiếp theo bằng vị trí, sức gió, hướng đi mới nhất và lượng mưa đã rơi. Em chưa tự dự báo đường đi của bão, và chưa dùng để cảnh báo trước khi bão vào bờ.
-- **Dữ liệu:** toàn bộ công khai: quỹ đạo bão (IBTrACS), mưa vệ tinh (IMERG), gió và khí quyển (ERA5), địa hình (Copernicus DEM), ranh giới tỉnh (FAO GAUL). Em đã kiểm tra từng nguồn có truy cập được. Số đo mưa và gió ở trạm của NOAA dùng để đối chiếu một phần.
-- **Số mẫu:** em đếm sơ bộ khoảng **115 cơn bão nhiệt đới** có tâm đi vào đất liền Việt Nam giai đoạn 1998–2025 (134 nếu tính mọi cường độ; 170 đến 204 nếu tính cả bão có tâm trong 200 km từ bờ). Không nhiều, nên em dùng mô hình đơn giản.
-- **Mô hình và đánh giá:** logistic regression, LightGBM nhỏ và random forest, so với hai cách đoán đơn giản (tần suất lịch sử theo tỉnh; tỉnh gần tâm bão và bão mạnh thì nguy cơ cao). Kiểm tra bằng cách giấu một số cơn bão gần đây, không cho mô hình thấy lúc học. Giải thích bằng SHAP.
+- **Đề tài:** học máy dự báo mức nguy hiểm do bão theo từng tỉnh ở Việt Nam (34 tỉnh). Khi bão ở gần Việt Nam, mô hình cho biết tỉnh nào có xác suất cao nhất bị **mưa rất to** (kết quả chính) và **gió giật mạnh** (kết quả phụ), rồi xếp hạng các tỉnh. Em dự báo **mức nguy hiểm**, chưa dự báo thiệt hại (nhà đổ, người chết).
+- **Cách dự báo:** tại mỗi mốc 6 giờ khi **tâm bão cách đất liền Việt Nam dưới 500 km**, em dự báo 24 giờ tiếp theo bằng vị trí, sức gió, hướng đi mới nhất và lượng mưa đã rơi. Có dự báo trước khi bão vào bờ, và gồm cả bão không đổ bộ. Em chưa tự dự báo đường đi của bão.
+- **Dữ liệu:** toàn bộ công khai: quỹ đạo bão (IBTrACS), mưa vệ tinh (IMERG), gió và khí quyển (ERA5), địa hình (Copernicus DEM), ranh giới tỉnh (FAO GAUL). Em đã tải đủ phần quanh các cơn bão giai đoạn 1998–2025. Số đo mưa và gió ở trạm của NOAA dùng để đối chiếu một phần.
+- **Số mẫu:** em đếm sơ bộ **265 cơn bão và áp thấp nhiệt đới** từng vào vùng 500 km giai đoạn 1998–2025 (gộp các cơn chồng thời gian còn 213 nhóm). Không nhiều, nên em dùng mô hình đơn giản.
+- **Mô hình và đánh giá:** logistic regression, LightGBM nhỏ và random forest, so với ba cách đoán đơn giản (tần suất lịch sử theo tỉnh; khoảng cách tới tâm bão; chỉ dựa vào mưa 24 giờ vừa rơi). Chỉ số chính là Brier skill score so với cách đoán theo khoảng cách. Giữ riêng mùa 2020–2025 để kiểm tra một lần. Giải thích bằng SHAP.
 - **Điểm mới em hy vọng đóng góp:** mô hình xếp hạng nguy cơ mưa to gió lớn theo tỉnh cho Việt Nam, có xét địa hình, đánh giá chặt chẽ theo cơn bão. Em chưa tìm thấy mô hình tương tự ở mức tỉnh cho Việt Nam, nhưng em mới đọc phần tóm tắt các bài, nên chưa dám khẳng định "chưa ai làm".
-- **Tình trạng:** đã chốt hướng, rà soát tài liệu, xác thực dữ liệu, tải IBTrACS đầy đủ, chạy thử lấy mưa và gió cho một cơn bão. **Chưa huấn luyện.**
+- **Tình trạng:** đã chốt hướng và các lựa chọn cho bước chạy thử, rà soát tài liệu, tải đủ dữ liệu gốc. **Chưa huấn luyện.**
 - **Hạn chế chính:** số cơn bão không nhiều nên kết quả kém chắc chắn; mưa và gió là số ước tính từ vệ tinh và mô hình khí tượng (gió thấp hơn thực tế, chưa có số đo trạm để đối chiếu); chưa có tiêu chuẩn chính thức để chọn ngưỡng "mưa rất to", "gió mạnh"; khi chạy thật, dữ liệu thời gian thực sẽ thô hơn dữ liệu dùng để học.
-- **Em xin được thầy/cô góp ý:** hướng đi này đã phù hợp chưa; mưa là chính, gió giật là phụ có được không; khoảng cập nhật 6 giờ; ngưỡng mưa và gió theo tiêu chuẩn nào; số cơn bão ít có chấp nhận được không; thời hạn và mẫu báo cáo (xem mục 11).
+- **Em xin được thầy/cô góp ý:** hướng đi này đã phù hợp chưa; mưa là chính, gió giật là phụ có được không; vùng dự báo 500 km; cách lấy mưa của tỉnh và ngưỡng 100 mm; chỉ số chính; thời hạn và mẫu báo cáo (xem mục 11).
 
 ## 1. Tên đề tài đề xuất
 
-**Ứng dụng học máy dự báo mức nguy hiểm do bão đổ bộ theo từng tỉnh ở Việt Nam: xác suất mưa cực đoan 24–72 giờ, có xét địa hình.**
+**Ứng dụng học máy dự báo mức nguy hiểm do bão theo từng tỉnh ở Việt Nam: xác suất mưa cực đoan 24–72 giờ, có xét địa hình.**
 
-Khi một cơn bão đổ bộ Việt Nam, mô hình cho biết **tỉnh nào có xác suất chịu mưa cực đoan cao nhất** và xếp hạng các tỉnh theo nguy cơ.
+Khi một cơn bão ở gần Việt Nam, mô hình cho biết **tỉnh nào có xác suất chịu mưa cực đoan cao nhất** và xếp hạng các tỉnh theo nguy cơ.
 
 Đây là **mức nguy hiểm (hazard)**, không phải dự báo thiệt hại. Hai loại nguy hiểm: **mưa cực đoan (đầu ra chính)** và **gió giật mạnh (đầu ra phụ)**. Gắn với thiệt hại thật là hướng mở rộng, chỉ làm nếu có dữ liệu.
 
@@ -38,89 +38,95 @@ Khi một cơn bão đổ bộ Việt Nam, mô hình cho biết **tỉnh nào c�
 
 ## 3. Mục tiêu và câu hỏi nghiên cứu
 
-**Mục tiêu:** xây dựng mô hình học máy nhẹ, giải thích được, ước lượng cho từng tỉnh xác suất **mưa cực đoan** (chính) và **gió giật mạnh** (phụ) trong 24, 48, 72 giờ sau khi bão đổ bộ.
+**Mục tiêu:** xây dựng mô hình học máy nhẹ, giải thích được, ước lượng cho từng tỉnh xác suất **mưa cực đoan** (chính) và **gió giật mạnh** (phụ) trong 24, 48, 72 giờ sau mỗi thời điểm dự báo.
 
 **Câu hỏi:**
-1. Với thông tin về bão, địa hình và khí quyển tại lúc đổ bộ, có dự báo được tỉnh nào chịu mưa cực đoan tốt hơn các cách đơn giản không (tần suất lịch sử, quy tắc theo khoảng cách tới tâm bão)?
+1. Với thông tin về bão, địa hình và khí quyển tại thời điểm dự báo, có dự báo được tỉnh nào chịu mưa cực đoan tốt hơn các cách đơn giản không (tần suất lịch sử, quy tắc theo khoảng cách tới tâm bão)?
 2. Yếu tố nào quan trọng nhất: cường độ bão, khoảng cách tới tâm bão, hay địa hình (đặc biệt dãy Trường Sơn)?
 
 **Đóng góp dự kiến:**
-1. Mô hình xếp hạng nguy cơ mưa cực đoan theo tỉnh khi bão đổ bộ Việt Nam.
+1. Mô hình xếp hạng nguy cơ mưa cực đoan theo tỉnh khi bão ở gần Việt Nam.
 2. Đặc trưng địa hình từ DEM và phân tích SHAP về vai trò địa hình.
 3. Đánh giá chặt chẽ theo cơn bão, so với baseline, có hiệu chỉnh xác suất.
 4. Bộ dữ liệu ghép bão với mưa theo tỉnh và mã nguồn tái lập.
 
 ## 4. Bài toán
 
-- Mẫu: một bộ ba **(cơn bão, thời điểm dự báo, tỉnh)**.
-- Thời điểm đầu `t0`: lúc tâm bão đổ bộ Việt Nam (hoặc lúc gần bờ nhất; chưa chốt).
-- **Dự báo cập nhật liên tục:** cứ sau một khoảng cố định `Δ` (đề xuất 6 giờ) kể từ `t0`, khi bão đã di chuyển, em dự báo lại bằng vị trí và cường độ mới nhất đã quan sát được, cho đến khi bão không còn ảnh hưởng (tối đa khoảng 72 giờ). Mỗi lần chỉ cần dự báo 24 giờ tiếp theo.
-- Nhãn: mưa tích lũy từ thời điểm dự báo `t` đến `t + 24` giờ (thêm mốc 48 và 72 giờ) tại tỉnh có vượt ngưỡng cực đoan `R*` hay không. `R*` chốt sau khi khảo sát dữ liệu (EDA).
-- Số mẫu độc lập thực sự là **số cơn bão** (các tỉnh trong cùng một cơn bão tương quan mạnh): số cơn bão đếm sơ bộ từ tệp IBTrACS đầy đủ: **khoảng 115 cơn bão nhiệt đới có tâm đi vào đất liền Việt Nam trong giai đoạn 1998–2025** (134 nếu tính mọi cường độ; 170 đến 204 nếu tính cả bão có tâm trong 200 km từ bờ). Cách đếm còn thô, xem [01_nguon_du_lieu.md](01_nguon_du_lieu.md).
+- Mẫu: một bộ ba **(cơn bão, thời điểm dự báo `t`, tỉnh)**; 34 tỉnh theo ranh giới FAO GAUL 2025.
+- Thời điểm dự báo: các mốc 6 giờ mà tâm bão cách đất liền Việt Nam **dưới 500 km**. Giữ mọi cường độ, gồm cả áp thấp nhiệt đới.
+- Nhãn chính: **mưa trung bình tỉnh** tích lũy từ `t` đến `t` + 24 giờ vượt ngưỡng `R*` (ngưỡng tạm 100 mm). Nhãn phụ: phân vị 90 của các ô trong tỉnh. Thêm mốc 48 và 72 giờ. `R*` chính thức chốt sau khi khảo sát dữ liệu (EDA).
+- Số mẫu độc lập thực sự là **số cơn bão** (các tỉnh trong cùng một cơn bão tương quan mạnh).
+
+| Giai đoạn (đếm sơ bộ) | Cơn bão | Thời điểm dự báo | Nhóm bão |
+|---|---|---|---|
+| Học 1998–2019 | 203 | 2.081 | 165 |
+| Kiểm tra 2020–2025 | 62 | 642 | 48 |
+
+Đếm trên 1998–2019: mưa trung bình tỉnh trên 100 mm có 1.076 dòng thuộc 90 nhóm bão; trên 200 mm chỉ có 100 dòng thuộc 24 nhóm, **sát ngưỡng chỉ đủ để mô tả**. Cách đếm: [input_output.md](../docs/04_bai_toan_va_mo_hinh/input_output.md).
 
 **Các giả định em đang dùng, xin ý kiến thầy/cô:**
-- "Ảnh hưởng nặng" đo bằng **mưa tích lũy** (IMERG, đầu ra chính) và **gió giật** (ERA5, đầu ra phụ). Không gộp hai loại thành một chỉ số vì phải chọn trọng số tùy ý; mức cảnh báo cuối lấy mức cao hơn của hai loại.
-- Dự báo **cập nhật liên tục theo vị trí bão** (mỗi `Δ` giờ kể từ lúc đổ bộ), dùng đường đi và cường độ **quan sát được** tại mỗi thời điểm; chưa dự báo trước khi bão đổ bộ và chưa dùng dự báo đường đi của cơ quan khí tượng.
-- Đơn vị địa lý: **tỉnh** (ranh giới FAO GAUL 2015, 64 tỉnh cũ).
+- "Ảnh hưởng nặng" đo bằng **mưa tích lũy** (IMERG, đầu ra chính) và **gió giật** (ERA5, đầu ra phụ). Không gộp hai loại thành một chỉ số vì phải chọn trọng số tùy ý; mỗi loại có nhãn mức nguy cơ riêng.
+- Dùng đường đi và cường độ bão **quan sát được** tại mỗi thời điểm; chưa dùng dự báo đường đi của cơ quan khí tượng.
+- Đơn vị địa lý: **34 tỉnh** sau sáp nhập. Đổi lại, tỉnh rộng nên mưa lớn cục bộ bị trung bình làm mờ.
 
 ## 5. Phương pháp
 
 ### 5.1 Input và output
 
-Chi tiết và bảng ví dụ (dữ liệu giả): [../docs/input_output.md](../docs/input_output.md).
+Chi tiết và bảng ví dụ (dữ liệu giả): [../docs/04_bai_toan_va_mo_hinh/input_output.md](../docs/04_bai_toan_va_mo_hinh/input_output.md).
 
 **Input** (chỉ dùng thông tin có tại thời điểm dự báo `t`), khoảng 15–25 biến:
 
 | Nhóm | Biến | Nguồn |
 |---|---|---|
 | Bão | Vị trí, gió cực đại, khí áp tâm, hướng và tốc độ di chuyển | IBTrACS |
-| Quan hệ bão và tỉnh | Khoảng cách tâm bão tới tâm tỉnh, hướng tương đối, khoảng cách tới điểm đổ bộ | Tính từ trên |
+| Quan hệ bão và tỉnh | Khoảng cách tâm bão tới đất liền Việt Nam và tới tỉnh, hướng tương đối | Tính từ trên |
 | Địa hình tỉnh | Độ cao trung bình và tối đa, độ dốc, khoảng cách tới bờ | Copernicus DEM |
 | Khí quyển | Điểm sương, khí áp mực biển, gió 10 m tại `t` | ERA5 |
-| Đất | Độ ẩm đất trước bão | ERA5-Land |
-| Diễn biến từ lúc vào bờ | Số giờ kể từ `t0`; mưa đã rơi từ `t0` đến `t` tại tỉnh; bão đang mạnh lên hay yếu đi | IBTrACS, IMERG |
+| Đất | Độ ẩm đất tại mốc gần nhất trước `t` | ERA5-Land |
+| Diễn biến | Số giờ kể từ lần đầu vào vùng 500 km; mưa 24 giờ trước `t`; bão đang mạnh lên hay yếu đi | IBTrACS, IMERG |
 | Lịch | Tháng | — |
 
 **Output** cho mỗi (cơn bão, thời điểm cập nhật, tỉnh):
 1. **Chính:** xác suất mưa tích lũy 24, 48, 72 giờ vượt ngưỡng cực đoan.
 2. **Phụ:** xác suất gió giật vượt ngưỡng mạnh trong cùng các mốc.
-3. Thứ hạng tỉnh và mức cảnh báo (xanh, vàng, cam, đỏ), lấy mức cao hơn của hai loại nguy hiểm.
+3. Thứ hạng tỉnh và hai nhãn mức nguy cơ (thấp, trung bình, cao, rất cao), riêng cho mưa và gió, luôn kèm xác suất.
 
 **Về gió:** dùng **gió giật của ERA5** (dữ liệu tái phân tích, lưới 0,25°). Đã đo thử trên bão Kajiki 2025: gió 10 m ERA5 chỉ khoảng 40% gió ở tâm bão, gió giật cao hơn rõ (tới khoảng 120 km/h ở Nghệ An) và thứ hạng tỉnh hợp lý; **chưa có số đo trạm để đối chiếu**, nên dùng gió chủ yếu để xếp hạng tỉnh, không nêu giá trị tuyệt đối.
 
 ### 5.2 Mô hình và đánh giá
 
-Chi tiết: [../docs/mo_hinh_va_cong_nghe.md](../docs/mo_hinh_va_cong_nghe.md).
+Chi tiết: [../docs/04_bai_toan_va_mo_hinh/mo_hinh_va_danh_gia.md](../docs/04_bai_toan_va_mo_hinh/mo_hinh_va_danh_gia.md).
 
 | Hạng mục | Lựa chọn |
 |---|---|
-| Baseline | Tần suất lịch sử theo tỉnh (climatology); quy tắc theo khoảng cách tới tâm bão |
+| Baseline | Tần suất lịch sử theo tỉnh (climatology); khoảng cách tới tâm bão; logistic chỉ dùng mưa 24 giờ trước `t` |
 | Mô hình | Logistic regression; LightGBM nhỏ (chính); random forest để so sánh |
-| Ít mẫu | Mô hình đơn giản, ít biến; **chia theo cơn bão** (GroupKFold), không chia theo dòng |
-| Chỉ số | PR-AUC, ROC-AUC, Brier skill score; xếp hạng: độ trúng top-k, tương quan hạng |
+| Ít mẫu | Mô hình đơn giản, ít biến; **chia theo nhóm bão** (GroupKFold), không chia theo dòng; kiểm chứng chéo lồng nhau |
+| Chỉ số | **Chính:** Brier skill score so với baseline khoảng cách; kèm PR-AUC, ROC-AUC; xếp hạng: độ trúng top-k, tương quan hạng |
 | Giải thích | SHAP |
 | Phần mềm | Python, pandas, scikit-learn, LightGBM, SHAP, earthengine-api |
 
 ### 5.3 Dữ liệu
 
-**Bảng tổng hợp 16 loại dữ liệu cần có và trạng thái (đã có, đã tìm thấy nguồn, chưa xác định)** nằm ở đầu [01_nguon_du_lieu.md](01_nguon_du_lieu.md), cùng chi tiết cách lấy, liên kết, mục đích.
+Nguồn, hạn chế và nhật ký tải: [nguon_du_lieu.md](../docs/02_du_lieu/nguon_du_lieu.md). Dữ liệu tải ngày 4/12/2026.
 
 | Nguồn | Dùng để | Trạng thái |
 |---|---|---|
-| IBTrACS (NOAA NCEI) | Quỹ đạo và cường độ bão | Đã tải mẫu 3 năm (2023–2025); cần tải đầy đủ từ 2000 |
-| IMERG (Google Earth Engine) | Nhãn mưa tích lũy | Đã chạy thử cho 1 cơn bão (Kajiki 2025), 7 tỉnh |
-| ERA5 (Earth Engine) | Khí quyển, độ ẩm đất; **gió giật làm nhãn gió** | Đã kiểm tra truy cập; đã chạy thử gió cho bão Kajiki 2025, 6 tỉnh |
-| ERA5-Land (Earth Engine) | Độ ẩm đất | Đã kiểm tra truy cập |
-| Copernicus DEM GLO-30 (Earth Engine) | Địa hình | Đã kiểm tra truy cập |
-| FAO GAUL cấp 1 | Ranh giới tỉnh | Đã kiểm tra hai bản: 2015 (64 tỉnh cũ) và 2025 (34 tỉnh sau sáp nhập); cần chọn |
-| DesInventar Việt Nam | Thiệt hại (hướng mở rộng) | Đã tải thử gói xuất: 185 bản ghi bão, 52 tỉnh, **chỉ 1989–2010**; có người chết và nhà hỏng, không có diện tích hoa màu |
-| NOAA GHCN-Daily, NOAA ISD | Số đo mưa ngày và gió tại trạm, để đối chiếu IMERG và ERA5 | **Có**: 13 trạm mưa có ≥15 năm số liệu 2000–2025; 34 trạm gió hoạt động liên tục (3 giờ một lần, không có gió giật; dữ liệu 2025 chỉ đến 24/8) |
+| IBTrACS (NOAA NCEI) | Quỹ đạo và cường độ bão | Đã tải đầy đủ lưu vực Tây Bắc Thái Bình Dương |
+| IMERG (Google Earth Engine) | Nhãn mưa tích lũy | Đã tải 2.238 ngày quanh bão; từ 1/10/2025 là bản tạm |
+| ERA5 (Earth Engine) | Khí quyển; **gió giật làm nhãn gió** | Đã tải 2.238 ngày |
+| ERA5-Land (Earth Engine) | Độ ẩm đất | Đã tải 2.238 ngày |
+| Copernicus DEM GLO-30 (Earth Engine) | Địa hình | Đã tải 128 ô, lưu ở khoảng 90 m |
+| FAO GAUL cấp 1 | Ranh giới tỉnh | Đã tải hai bản; dùng bản 2025 (34 tỉnh) |
+| NOAA GHCN-Daily, NOAA ISD | Số đo mưa ngày và gió tại trạm, để đối chiếu IMERG và ERA5 | Đã tải trạm Việt Nam |
+| DesInventar Việt Nam | Thiệt hại (hướng mở rộng) | Đã xem thử gói xuất: 185 bản ghi bão, 52 tỉnh, **chỉ 1989–2010**; có người chết và nhà hỏng, không có diện tích hoa màu |
 
-Số cơn bão đã đếm sơ bộ từ tệp IBTrACS đầy đủ (xem mục 4). IMERG trên Earth Engine phủ từ năm 1998 (đã kiểm tra), nên dùng được toàn bộ giai đoạn 1998–2025.
+Đối chiếu thử IMERG với trạm mưa trên 1998–2019 (`scripts/xu_ly/process_data.py`): tương quan theo ngày khoảng 0,70 khi lấy cửa sổ 24 giờ kết thúc lúc 12 UTC; trong 263 lần trạm đo trên 100 mm, IMERG cũng trên 100 mm ở 96 lần. Một phần do so một điểm với một ô khoảng 10 km.
 
 ## 6. Tổng quan tài liệu (chọn lọc)
 
-Danh sách đầy đủ và 17 bài học rút ra kèm cách áp dụng: [02_tai_lieu_tham_khao.md](02_tai_lieu_tham_khao.md). **Em mới đọc đoạn trích kết quả tìm kiếm, chưa đọc toàn văn.**
+Danh sách đầy đủ và 17 bài học rút ra kèm cách áp dụng: [tai_lieu_tham_khao.md](../docs/05_tham_khao/tai_lieu_tham_khao.md). **Em mới đọc đoạn trích kết quả tìm kiếm, chưa đọc toàn văn.**
 
 | Chủ đề | Bài | Học được gì |
 |---|---|---|
@@ -134,16 +140,16 @@ Danh sách đầy đủ và 17 bài học rút ra kèm cách áp dụng: [02_tai
 **Điều em rút ra để làm theo:**
 1. Làm **phân loại "mưa vượt ngưỡng"** là chính, hồi quy chỉ là phụ (mô hình 510 làm hai giai đoạn).
 2. Cỡ chục cơn bão vẫn làm được nhưng phải **dùng ít biến và mô hình đơn giản**; không bắt chước 40 biến của mô hình 510.
-3. Luôn có **hai baseline**: tần suất lịch sử theo tỉnh và quy tắc theo khoảng cách, cường độ bão.
+3. Luôn có baseline: tần suất lịch sử theo tỉnh, quy tắc theo khoảng cách tới tâm bão, và mưa vừa rơi.
 4. **Không tốn công chỉnh tham số**; dành thời gian cho baseline, chia theo cơn bão và giải thích.
 5. **Cố định quy trình đánh giá trước khi chạy**; báo PR-AUC, Brier skill score, độ trúng top-k, và kết quả theo vùng khí hậu.
-6. Dùng **dữ liệu toàn cầu** để quy trình tái lập được; nêu rõ input là quan sát lúc đổ bộ, không phải dự báo.
+6. Dùng **dữ liệu toàn cầu** để quy trình tái lập được; nêu rõ input là quan sát tại thời điểm dự báo, không phải dự báo.
 7. Biến địa hình theo hướng đón gió mới là **giả thuyết từ tin tức**, chưa có nguồn khoa học.
 
 ## 7. Kết quả dự kiến
 
 **Sản phẩm**
-1. Bộ dữ liệu (cơn bão × tỉnh) đã xử lý và mã nguồn tái lập.
+1. Bộ dữ liệu (cơn bão × thời điểm × tỉnh) đã xử lý và mã nguồn tái lập.
 2. Mô hình xác suất mưa cực đoan theo tỉnh, đã hiệu chỉnh nếu đủ mẫu.
 3. Bảng so sánh mô hình với baseline, đánh giá theo cơn bão.
 4. Phân tích SHAP về vai trò địa hình và đặc trưng bão.
@@ -155,19 +161,19 @@ Danh sách đầy đủ và 17 bài học rút ra kèm cách áp dụng: [02_tai
 - Biến quan trọng nhiều khả năng là khoảng cách tới tâm bão, cường độ bão, địa hình (giả thuyết cần kiểm chứng).
 - Kết quả kém chắc chắn (khoảng tin cậy rộng) vì ít cơn bão.
 
-**Không kỳ vọng:** vượt dự báo mưa của cơ quan khí tượng; dự báo thiệt hại thật; dự báo trước khi bão đổ bộ.
+**Không kỳ vọng:** vượt dự báo mưa của cơ quan khí tượng; dự báo thiệt hại thật; dự báo khi bão còn cách đất liền từ 500 km trở lên.
 
 ## 8. Tính khả thi, hạn chế và rủi ro
 
 | Rủi ro | Cách giảm |
 |---|---|
-| Số cơn bão độc lập không nhiều (khoảng 115, đếm sơ bộ) | Mô hình đơn giản, ít biến, GroupKFold theo cơn bão, báo cáo khoảng tin cậy |
+| Số cơn bão độc lập không nhiều (213 nhóm; phần kiểm tra chỉ 48) | Mô hình đơn giản, ít biến, chia theo nhóm bão, báo cáo khoảng tin cậy |
 | Mưa không đồng nghĩa với thiệt hại | Gọi đúng tên là "mức nguy hiểm"; mở rộng sang thiệt hại nếu có dữ liệu |
 | IMERG là ước lượng vệ tinh, sai số ở vùng núi | Đối chiếu với tài liệu, nêu hạn chế; nếu xin được mưa trạm thì đối chiếu |
 | Gió giật ERA5 là dữ liệu tái phân tích, không phải đo trực tiếp; gió 10 m bị làm phẳng (khoảng 40% gió tâm bão ở bão Kajiki) | Chỉ dùng gió làm đầu ra phụ để xếp hạng tỉnh; nêu rõ hạn chế; nếu xin được số đo gió trạm thì đối chiếu |
-| Định nghĩa "bão ảnh hưởng" và `t0` chưa chốt | Chốt sau khi đếm cơn bão và xem dữ liệu |
-| Ranh giới tỉnh cũ (GAUL 2015), chưa theo sáp nhập 2025 | Ghi chú; lập bảng đối chiếu nếu cần |
-| Mô hình dùng đường đi thực tế nên không dự báo trước được | Nêu rõ; hướng phát triển là ghép với dự báo quỹ đạo của cơ quan khí tượng |
+| Ở xa bờ, mưa lớn trong 24 giờ tới có thể chưa do bão hoặc chưa đến | Báo thêm kết quả theo khoảng cách tâm bão |
+| Tỉnh sau sáp nhập rộng, mưa trung bình làm mờ mưa cục bộ | Thêm nhãn phụ phân vị 90; giữ ô lớn nhất trong bảng |
+| Mô hình dùng đường đi và cường độ quan sát, không dự báo đường đi | Nêu rõ; hướng phát triển là ghép với dự báo quỹ đạo của cơ quan khí tượng |
 
 **Hướng mở rộng: gắn với thiệt hại (nếu có dữ liệu).** Theo kiểu mô hình 510. Chỉ làm sau khi kiểm tra DesInventar: bao nhiêu bản ghi là bão, đơn vị địa lý, các trường (người chết, nhà hỏng, diện tích lúa), mức đầy đủ. Dữ liệu dừng ở 2019, thiếu các cơn bão gần đây. Chưa kiểm tra điều khoản sử dụng.
 
@@ -176,10 +182,10 @@ Danh sách đầy đủ và 17 bài học rút ra kèm cách áp dụng: [02_tai
 | Bước | Việc | Trạng thái |
 |---|---|---|
 | 1 | Xin ý kiến thầy/cô về hướng đề tài (mục 11) | **Chờ ý kiến** |
-| 2 | Tải IBTrACS đầy đủ, đếm cơn bão đổ bộ hoặc ảnh hưởng Việt Nam, chốt định nghĩa `t0` | Đã tải và đếm sơ bộ (khoảng 115 bão nhiệt đới đi vào đất liền, 1998–2025); chưa chốt `t0` |
-| 3 | Dùng Earth Engine lấy mưa IMERG, gió giật ERA5, khí quyển, địa hình theo tỉnh cho từng cơn bão | Mới chạy thử 1 cơn bão (mưa và gió) |
-| 4 | Khảo sát dữ liệu (EDA), chốt ngưỡng `R*` và cách chia dữ liệu | Chưa làm |
-| 5 | Baseline, rồi logistic regression, LightGBM, random forest; đánh giá theo cơn bão | Chưa làm |
+| 2 | Tải dữ liệu gốc, đếm cơn bão, chốt thời điểm dự báo | Đã làm (4/12) |
+| 3 | Gộp theo tỉnh, tạo bảng mẫu, ghi tệp chia phần | Đã làm cho 1998–2019 |
+| 4 | Khảo sát dữ liệu (EDA), chốt `R*`; gửi thầy/cô kết quả baseline và logistic (khoảng 28/12–3/1) | Chưa làm |
+| 5 | LightGBM, random forest; gửi thầy/cô lần hai (khoảng 11–17/1); chạy test một lần | Chưa làm |
 | 6 | SHAP, phân tích các cơn bão điển hình, viết báo cáo | Chưa làm |
 | 7 | (Tùy chọn) kiểm tra DesInventar, mở rộng sang thiệt hại | Chưa làm |
 
@@ -187,12 +193,14 @@ Danh sách đầy đủ và 17 bài học rút ra kèm cách áp dụng: [02_tai
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Hướng đề tài, input và output | Bản đề xuất, một số giả định chờ ý kiến thầy/cô |
+| Hướng đề tài, input và output | Đã chốt các lựa chọn cho bước chạy thử, chờ ý kiến thầy/cô |
 | Rà soát tài liệu khoa học | Xong ở mức đoạn trích; **chưa đọc toàn văn** |
 | Khung dự án, môi trường Python | Xong |
 | Tài khoản Google Earth Engine | Xong, đã kiểm tra truy cập |
-| Kéo dữ liệu | IBTrACS đầy đủ đã tải; mưa IMERG và gió ERA5 mới chạy thử cho bão Kajiki 2025 (7 tỉnh); các nguồn khác đã xác thực có truy cập, chưa tải |
-| Đếm cơn bão đổ bộ, EDA, huấn luyện, đánh giá | Chưa làm |
+| Kéo dữ liệu | Đã tải đủ dữ liệu gốc (4/12/2026) |
+| Đếm cơn bão | Đã đếm sơ bộ bằng đoạn mã tạm |
+| Bảng mẫu 1998–2019 | Đã tạo |
+| EDA, huấn luyện, đánh giá | Mới có bảng đếm; chưa huấn luyện |
 | Khung mã `src/forecasting/` | Là khung chung, **chưa chỉnh** cho mẫu (cơn bão, tỉnh) |
 
 Các lớp của dự án (luồng từ dữ liệu đến báo cáo):
@@ -200,25 +208,26 @@ Các lớp của dự án (luồng từ dữ liệu đến báo cáo):
 ```
 LỚP 1  DỮ LIỆU     data/raw  ->  data/interim  ->  data/processed
           |
-LỚP 2  XỬ LÝ       scripts/fetch_*.py, src/forecasting/data, src/forecasting/features
+LỚP 2  XỬ LÝ       scripts/cao_du_lieu/, scripts/xu_ly/, src/forecasting/data, src/forecasting/features
           |
 LỚP 3  MÔ HÌNH     src/forecasting/models, scripts/train.py  ->  models/, experiments/
           |
 LỚP 4  ĐÁNH GIÁ    scripts/evaluate.py, src/forecasting/metrics.py  ->  results/
           |
-LỚP 5  BÁO CÁO     reports/, docs/, log_action/
+LỚP 5  BÁO CÁO     reports/, docs/, skills/, log_action/
 ```
 
-Hiện lớp 1 mới có mẫu thử và lớp 2 mới có một tập lệnh lấy mưa. Lớp 3 và 4 chưa làm; lớp 5 đã có.
+Hiện lớp 1 đã có dữ liệu gốc, lớp 2 mới có tập lệnh tải dữ liệu. Lớp 3 và 4 chưa làm; lớp 5 đã có.
 
 ## 11. Xin được thầy/cô góp ý
 
 1. **Hướng đề tài:** có chấp nhận dự báo **mức nguy hiểm (mưa)**, không phải thiệt hại?
-2. **Số cơn bão ít:** số cơn bão độc lập khoảng 115 trong giai đoạn 1998–2025 (đếm sơ bộ), không nhiều nên mô hình phải đơn giản. Thầy/cô thấy chấp nhận được không?
+2. **Số cơn bão ít:** 213 nhóm bão giai đoạn 1998–2025, trong đó phần kiểm tra 48. Thầy/cô thấy chấp nhận được không?
 3. **Định nghĩa "ảnh hưởng nặng":** em đề xuất mưa tích lũy 24–72 giờ làm đầu ra chính và gió giật ERA5 làm đầu ra phụ (không gộp thành một chỉ số). Thầy/cô có đồng ý không, và có nguồn số đo gió tại trạm để đối chiếu không?
-4. **Thời điểm dự báo:** hiện dự báo **tại lúc bão đổ bộ** (dùng đường đi thực tế). Có cần dự báo trước khi bão đổ bộ không?
+4. **Thời điểm dự báo:** em dự báo mỗi 6 giờ khi tâm bão cách đất liền dưới 500 km. Bán kính này có hợp lý không?
 5. **Dữ liệu thiệt hại:** thầy/cô có hướng xin số liệu thiệt hại từ cơ quan quản lý thiên tai để mở rộng không?
-6. **Ngưỡng mưa cực đoan:** nên theo tiêu chuẩn nào để thống nhất với cơ quan khí tượng?
+6. **Ngưỡng mưa cực đoan:** em tạm dùng 100 mm/24 giờ cho mưa trung bình tỉnh (34 tỉnh), phụ là phân vị 90. Nên theo tiêu chuẩn nào để thống nhất với cơ quan khí tượng?
+7. **Chỉ số chính:** Brier skill score so với cách đoán theo khoảng cách có phù hợp không?
 
 ## 12. Phụ lục: cài đặt và quy tắc làm việc
 
@@ -231,13 +240,13 @@ make test       # chạy kiểm thử cho khung chung
 
 ```bash
 .venv/bin/earthengine authenticate
-.venv/bin/python scripts/fetch_imerg_sample.py
+.venv/bin/python scripts/cao_du_lieu/fetch_imerg_sample.py
 ```
 
-Lưu ý: tệp `scripts/fetch_imerg_sample.py` đang ghi cứng mã project Earth Engine của người đề xuất; người khác cần thay bằng project của mình. Các lệnh `make train` và `make evaluate` thuộc khung chuỗi thời gian cũ, **chưa dùng được** cho bài toán này.
+Lưu ý: tệp `scripts/cao_du_lieu/fetch_imerg_sample.py` đang ghi cứng mã project Earth Engine của người đề xuất; người khác cần thay bằng project của mình. Các lệnh `make train` và `make evaluate` thuộc khung chuỗi thời gian cũ, **chưa dùng được** cho bài toán này.
 
 **Quy tắc nghiên cứu:**
-- Chia dữ liệu theo **cơn bão**, không theo dòng.
+- Chia dữ liệu theo **nhóm bão**, không theo dòng.
 - Luôn so với baseline trước khi kết luận; báo cáo khoảng tin cậy.
-- Dữ liệu gốc lưu ở `data/raw/`, không sửa tay; mỗi lần tải ghi nguồn, ngày và phiên bản vào `reports/01_nguon_du_lieu.md`.
+- Dữ liệu gốc lưu ở `data/raw/`, không sửa tay; mỗi lần tải ghi nguồn, ngày và phiên bản vào `docs/02_du_lieu/nguon_du_lieu.md`.
 - Đặt seed và lưu cấu hình mỗi lần chạy vào `experiments/`.

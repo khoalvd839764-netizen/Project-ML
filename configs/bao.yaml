@@ -1,0 +1,74 @@
+# Cấu hình xử lý dữ liệu bão. Các giá trị đã chốt: docs/06_quy_trinh/quytrinhduan.md, mục 13.
+seed: 42
+
+mau:
+  ban_kinh_km: 500              # t: tâm bão cách đất liền Việt Nam dưới bán kính này
+  mua_bao: [1998, 2025]         # giai đoạn dùng để đếm và đánh mã nhóm
+  mua_hoc: [1998, 2019]         # chỉ tạo bảng cho giai đoạn này
+  mua_test: [2020, 2025]        # không đọc khi xử lý
+  gop_nhom_gio: 96              # hai cơn cách nhau không quá số giờ này thì chung nhóm
+  so_con_chay_thu: 20
+
+ranh_gioi:
+  ban: 2025                     # 34 tỉnh
+  cot_ten: GAUL1_NAME
+  kinh_do_toi_da: 110.5         # bỏ đảo xa bờ
+  thua_dinh: 5                  # đo khoảng cách tới đất liền: lấy 1 trong mỗi 5 đỉnh
+  dao_xa_nam:                   # bỏ đảo xa phía nam: điểm có vĩ độ dưới và kinh độ trên hai mốc
+    vi_do_duoi: 8.35
+    kinh_do_tren: 108.0
+
+nhan:
+  cua_so_gio: [24, 48, 72]
+  nguong_mm: 100                # ngưỡng tạm, R* chốt sau EDA
+  phan_vi_phu: 90
+
+chia_phan:
+  so_phan: 5                    # kiểm chứng chéo theo nhóm bão
+  so_cach_chia: 5               # phan_1 là chính, còn lại để xem kết quả dao động
+
+# Vòng huấn luyện 1: baseline và logistic regression (chốt ngày 2026-12-04, giảng viên chưa xem).
+# Ngưỡng R* = nhan.nguong_mm.
+huan_luyen:
+  bang: data/processed/bang_mau_1998_2019.csv.gz
+  gan_phan: configs/gan_phan.csv
+  nhan: nhan_tb_24h
+  thu_muc_ra: .                           # nơi chứa experiments/ và models/
+  cach_chia_chinh: phan_1
+  C: [0.001, 0.01, 0.1, 1.0, 10.0]       # dò ở vòng trong, chọn theo Brier nhỏ nhất
+  max_iter: 5000
+  m_tan_suat: 100                         # độ kéo về tỷ lệ chung của baseline tần suất tỉnh
+  bootstrap: 2000                         # số lần lấy lại theo nhóm bão
+  tinh_gan_km: 500                        # báo thêm riêng các tỉnh cách tâm bão dưới mức này
+  chia_thoi_gian:                         # lượt kiểm tra thêm: học mùa trước, chấm mùa sau
+    hoc_den_mua: 2013
+  chay_thu:
+    nhom_moi_loai_moi_phan: 4             # số nhóm có và không có sự kiện lấy từ mỗi phần
+    bootstrap: 100
+
+  # Cách điền thiếu: học lại trên phần học ở mỗi lượt.
+  dien_trung_vi: [cma_gio_kt, cma_khi_ap_mb, toc_do_kmh]
+  dien_khong: [gio_doi_6h_kt, huong_sin, huong_cos, tinh_so_huong_di_sin, tinh_so_huong_di_cos]
+
+  baseline:
+    tan_suat_tinh: []                                    # chỉ dùng tên tỉnh
+    khoang_cach: [kc_tinh_gan_km, log_kc_tinh_gan]
+    mua_truoc: [log_mua_truoc24_tb]
+  baseline_chinh: khoang_cach
+
+  # Nhóm biến thêm lần lượt; M1 là nền, mỗi nhóm sau chỉ giữ khi đạt điều kiện nhận.
+  nhom_bien:
+    M1_bao_mua: [bao_lat, bao_lon, cma_gio_kt, cma_khi_ap_mb, thieu_cma, toc_do_kmh, huong_sin, huong_cos,
+                 thieu_huong, gio_doi_6h_kt, thieu_gio_doi, gio_trong_vung, kc_dat_lien_km, kc_tinh_gan_km,
+                 log_kc_tinh_gan, tinh_phuong_vi_sin, tinh_phuong_vi_cos, tinh_so_huong_di_sin,
+                 tinh_so_huong_di_cos, thang_sin, thang_cos, log_mua_truoc24_tb, log_mua_truoc24_max]
+    M2_dia_hinh: [dh_cao_tb_m, dh_do_doc_tb_do, dh_ty_le_tren_500m, kc_bo_tb_km]
+    M3_khi_quyen: [kq_diem_suong_c, kq_khi_ap_hpa, kq_gio_u_ms, kq_gio_v_ms, kq_gio_tb_kmh]
+    M4_dat: [dat_am_lop1, dat_am_lop3]
+  nhan_nhom_bien:
+    so_cach_chia_tot_hon: 4               # hiệu BSS trung bình dương và dương ở ít nhất chừng này cách chia
+
+  co_nghi_ngo:
+    pr_auc_tren: 0.95
+    bss_khoang_cach_tren: 0.6
+    chenh_hoc_kiem_chung: 0.15

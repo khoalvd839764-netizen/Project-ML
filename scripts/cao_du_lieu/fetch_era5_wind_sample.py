@@ -4,7 +4,7 @@ Mục đích: đo xem ERA5 "thấy" được bao nhiêu gió bão so với gió 
 định có dùng gió làm đầu ra hay không.
 
 Chạy từ thư mục gốc:
-    .venv/bin/python scripts/fetch_era5_wind_sample.py
+    .venv/bin/python scripts/cao_du_lieu/fetch_era5_wind_sample.py
 
 Thời gian theo UTC. ERA5 trên Earth Engine: lưới 0,25°, hằng giờ.
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import ee
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROJECT = "gen-lang-client-0832930909"
 
 STORM = "KAJIKI_2025"
