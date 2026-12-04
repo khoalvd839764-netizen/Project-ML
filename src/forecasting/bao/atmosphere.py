@@ -75,6 +75,30 @@ class Atmosphere:
         }
 
 
+class UpperAtmosphere:
+    """Đặc trưng khí quyển trên cao (850 và 700 hPa) tại t."""
+
+    def __init__(self, store, provinces):
+        self.store = store
+        self.masks = provinces.masks(*store.grid())
+        empty = [n for n, m in zip(provinces.names, self.masks) if not m.any()]
+        if empty:
+            raise ValueError(f"Tỉnh không có ô ERA5 trên cao: {empty}")
+
+    def features(self, t):
+        values, names = self.store.at(t)
+        band = lambda name: np.where(values[names.index(name)] == FILL, np.nan, values[names.index(name)])
+        mean = lambda grid: _province_mean(np.nan_to_num(grid, nan=FILL), self.masks)
+        return {
+            "kq_am_850": mean(band("relative_humidity_850hPa")),
+            "kq_gio_u_850": mean(band("u_component_of_wind_850hPa")),
+            "kq_gio_v_850": mean(band("v_component_of_wind_850hPa")),
+            "kq_am_700": mean(band("relative_humidity_700hPa")),
+            "kq_gio_u_700": mean(band("u_component_of_wind_700hPa")),
+            "kq_gio_v_700": mean(band("v_component_of_wind_700hPa")),
+        }
+
+
 class SoilMoisture:
     """Độ ẩm đất ở mốc 6 giờ gần nhất TRƯỚC t."""
 

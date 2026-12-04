@@ -89,3 +89,16 @@ def lightgbm_model(cfg, params):
         verbose=-1,
         **fixed,
     )
+
+
+def lightgbm_with_freq(features, cfg, params):
+    """LightGBM kèm logit tần suất tỉnh học trên phần học; biến khác giữ nguyên NaN."""
+    h = cfg["huan_luyen"]
+    ct = ColumnTransformer([
+        ("tan_suat_tinh", ProvinceLogitTransformer(h["m_tan_suat"]), ["tinh"]),
+        ("giu", "passthrough", list(features)),
+    ], remainder="drop")
+    return Pipeline([
+        ("dien", ct),
+        ("mo_hinh", lightgbm_model(cfg, params)),
+    ])

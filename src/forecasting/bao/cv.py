@@ -2,9 +2,10 @@
 from dataclasses import asdict, dataclass
 
 import numpy as np
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
-from .models import ProvinceFrequency, b4_logistic, lightgbm_model, logistic
+from .models import ProvinceFrequency, b4_logistic, lightgbm_model, lightgbm_with_freq, logistic
 
 
 @dataclass(frozen=True)
@@ -44,13 +45,15 @@ class Spec:
             return b4_logistic(self.features, cfg, param)
         if self.kind == "lightgbm":
             return lightgbm_model(cfg, param)
+        if self.kind == "lgb_freq":
+            return lightgbm_with_freq(self.features, cfg, param)
         if self.features is None:
             return ProvinceFrequency(cfg["huan_luyen"]["m_tan_suat"])
         return logistic(self.features, cfg, param)
 
     @property
     def columns(self):
-        if self.kind == "b4":
+        if self.kind in ("b4", "lgb_freq"):
             return ["tinh"] + list(self.features)
         return ["tinh"] if self.features is None else self.features
 
@@ -91,7 +94,7 @@ def nested_cv(spec, cfg, table, fold_column):
         out[folds == f], model = predict(spec, cfg, param, train, test)
         y = train[label].to_numpy(dtype=float)
         fitted = model.predict_proba(train[spec.columns])[:, 1]
-        is_logistic = isinstance(model, Pipeline) and hasattr(model[-1], "n_iter_")
+        is_logistic = isinstance(model, Pipeline) and isinstance(model[-1], LogisticRegression)
         iterations = int(model[-1].n_iter_[0]) if is_logistic else None
         is_numeric = isinstance(param, (int, float, np.number))
         runs.append({"mo_hinh": spec.name, "cach_chia": fold_column, "phan": int(f),

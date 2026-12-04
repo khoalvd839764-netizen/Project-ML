@@ -8,6 +8,10 @@ def derive(table):
     t["log_kc_tinh_gan"] = np.log1p(t.kc_tinh_gan_km)
     t["log_mua_truoc24_tb"] = np.log1p(t.mua_truoc24_tb)
     t["log_mua_truoc24_max"] = np.log1p(t.mua_truoc24_max)
+    if "mua_truoc6_tb" in t.columns:
+        t["log_mua_truoc6_tb"] = np.log1p(t.mua_truoc6_tb)
+    if "mua_truoc6_max" in t.columns:
+        t["log_mua_truoc6_max"] = np.log1p(t.mua_truoc6_max)
     angle = 2 * np.pi * t.thang / 12
     t["thang_sin"], t["thang_cos"] = np.sin(angle), np.cos(angle)
     t["thieu_huong"] = t.huong_sin.isna().astype(int)
