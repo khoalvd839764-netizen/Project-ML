@@ -21,7 +21,7 @@ NCKH/                                     # Gốc dự án
 ├── README.md                             # Tệp này: tóm tắt nhanh và cây thư mục
 ├── reports/                              # BÁO CÁO (nên đọc trước)
 │   ├── 00_tong_quan.md                   # Đề xuất gửi giảng viên
-│   └── 01_bao_cao_2026-12-04.md          # Tiến độ: tải, xử lý dữ liệu, chuẩn bị huấn luyện
+│   └── 03_bao_cao_vong1_day_du_2026-12-04.md # Báo cáo gộp vòng 1: dữ liệu và huấn luyện
 ├── docs/                                 # TÀI LIỆU (mục lục: docs/README.md)
 │   ├── 00_khai_niem_thoi_tiet/           # Bão, gió, mưa, địa hình, đơn vị, ngưỡng
 │   ├── 01_khai_niem_cong_nghe/           # Khái niệm học máy, chỉ số, công cụ
@@ -29,7 +29,8 @@ NCKH/                                     # Gốc dự án
 │   ├── 03_kien_truc/                     # Các lớp, luồng dữ liệu
 │   ├── 04_bai_toan_va_mo_hinh/           # Input, output, ví dụ, mô hình, đánh giá
 │   ├── 05_tham_khao/                     # Bài báo và bài học rút ra
-│   └── 06_quy_trinh/                     # Quy trình theo vòng, tiêu chí chạy
+│   ├── 06_quy_trinh/                     # Quy trình theo vòng, tiêu chí chạy
+│   └── plan-update/                      # Kế hoạch cập nhật sau từng vòng
 ├── skills/                               # QUY TRÌNH LÀM VIỆC LẶP LẠI
 │   ├── lay-du-lieu/                      # Kéo dữ liệu và ghi nhật ký
 │   ├── kiem-tra-ro-ri/                   # Kiểm tra rò rỉ, đánh giá
