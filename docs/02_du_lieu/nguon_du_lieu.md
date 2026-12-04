@@ -64,14 +64,15 @@ Phục vụ [kế hoạch cải thiện tiếp theo](../analyst-after-train/04_k
 | 2, 3 | ERA5 mặt đất vùng rộng | Earth Engine `ECMWF/ERA5/HOURLY` | Gió u, v 10 m; điểm sương 2 m; nhiệt độ 2 m; khí áp mực biển | 100–120°Đ, 5–35°B, 0,25°; 00, 06, 12, 18 UTC | `fetch_era5_rong.py` |
 | 4 | ERA5 trên cao | Copernicus CDS `reanalysis-era5-pressure-levels` | Độ ẩm riêng `q`; gió `u`, `v` ở 850 và 700 hPa | Như trên | `fetch_cds_tren_cao.py` |
 | 5 | Mưa dự báo | NOAA GEFSv12 reforecast, kho công khai trên AWS | `apcp_sfc`, thành viên đối chứng, bản phát 00 UTC, tới +48 giờ | Toàn cầu, 0,25° | `fetch_gefs_du_bao.py` |
+| 5 (test) | Mưa dự báo vận hành | NOAA GEFS vận hành, kho `noaa-gefs-pds` trên AWS | APCP 6 giờ, thành viên đối chứng, bản phát 00 UTC, tới +48 giờ | GEFSv12 0,25° từ 2020-09-23; trước đó GEFSv11 1° (nội suy về 0,25°) | `fetch_gefs_van_hanh.py` |
 
 ### Trạng thái ngày 2026-12-05
 
 | Dữ liệu | Đã tải, mùa học | Dung lượng | Thêm cho mùa test (ước tính) | Dùng được chưa |
 |---|---|---|---|---|
 | ERA5 vùng rộng | 771/771 ngày, 1998–2019 | 421 MB | 0,14 GB, chưa tải | Được, cho hướng 2 và 3 |
-| ERA5 trên cao | **Đang tải:** 20/136 tháng xong lúc 01:37 giờ Việt Nam | Chưa tổng kết | 0,1–0,2 GB, chưa tải | Chưa; kiểm lại khi tải xong |
-| GEFS | 626/626 ngày phát, 2000–2019 | 3,4 GB | **Không có** trong kho này | Chỉ để khảo sát; chưa đưa vào mô hình cuối được |
+| ERA5 trên cao | Đã tải xong 131 yêu cầu (02:30 giờ Việt Nam) | 408 MB | Chưa tải | **Không dùng**: cùng vấn đề ERA5 tại `t` chứa quan trắc sau `t` ([phân tích](../analyst-after-train/08_ly_do_chuyen_sang_gefs_lgb4.md)) |
+| GEFS | 626/626 ngày phát, 2000–2019 | 3,4 GB | GEFS vận hành: 206/206 ngày phát, 0,43 GB, đã tải | **Đã dùng** cho M9 (mô hình chính) và test |
 
 ### Kết quả kiểm tra (đoạn mã tạm, chưa đưa vào `scripts/`)
 
@@ -94,7 +95,7 @@ Phục vụ [kế hoạch cải thiện tiếp theo](../analyst-after-train/04_k
 - `.venv` **chưa có thư viện đọc NetCDF và GRIB2**. Lần kiểm này đọc NetCDF bằng thư viện có sẵn trong máy và giải nén GRIB2 bằng đoạn mã tạm; muốn xử lý chính thức phải cài thư viện.
 - Khi tải theo năm, tệp `*_gop.nc` chứa **dư ngày** (CDS lấy mọi tổ hợp tháng và ngày), nên tải nhiều hơn khoảng 4 lần. Mã xử lý phải đọc được cả hai kiểu tệp và chỉ lấy đúng `t`, `t − 12` giờ.
 - CDS cho độ ẩm riêng `q`, còn mã vòng 3 (`UpperAtmosphere`, nhóm M7) đang chờ độ ẩm tương đối: phải sửa trước khi làm hướng 4.
-- GEFS reforecast: kiểm ngày 2026-12-05 với tệp ngày 14/9, có ở 2000 và 2019, không có ở 1999 và 2020. Thiếu mùa 1998–1999 và toàn bộ mùa test.
+- GEFS reforecast: kiểm ngày 2026-12-05 với tệp ngày 14/9, có ở 2000 và 2019, không có ở 1999 và 2020. Thiếu mùa 1998–1999; mùa test dùng GEFS vận hành thay thế (10 ngày phát trước 2020-09-23 là GEFSv11, lưới 1°).
 - Ngày phát GEFS chọn là bản 00 UTC mới nhất đã có tại thời điểm dự báo, giả định phát hành trễ 6 giờ (giả định của dự án, chưa kiểm).
 - Không dùng ERA5 sau thời điểm dự báo thay cho dự báo: đó là rò rỉ.
 - Dữ liệu gốc mùa 2020–2025 chỉ tải khi dùng `--mua-test`; không xử lý hay xem trước cổng test.
@@ -117,14 +118,16 @@ Chi tiết từng tệp (thời điểm, dung lượng, mã kiểm tra) ghi tự
 | 2026-12-04 | `scripts/fetch_raw.py` tải toàn bộ, xong lúc 17:19 giờ Việt Nam: 7.908/7.908 việc, 0 lỗi. Địa hình 128/128 ô; IMERG, ERA5, ERA5-Land mỗi nguồn 2.238 ngày; trạm 1.066 việc, trong đó 69 tệp ISD máy chủ không có (`.404`) | Xong |
 | 2026-12-04 | Kiểm tra sau tải: dung lượng và mã kiểm tra khớp `manifest.csv`; mọi giờ IMERG đủ 2 ảnh; 41 ngày (2025-10-01 đến 2025-12-06) có ảnh bản tạm. Kiểm bằng đoạn mã tạm, chưa đưa vào `scripts/` | Xong |
 | 2026-12-05 | Tải ERA5 vùng rộng (771 ngày) và GEFS (626 ngày phát), kiểm tra sau tải | Xong |
-| 2026-12-05 | CDS: lần chạy 01:15 giờ Việt Nam lỗi 403 do chưa chấp nhận điều khoản; chạy lại từ 01:17 theo tháng, sau đó đổi cách gửi yêu cầu (theo năm, rồi nhiều yêu cầu cùng lúc) | Đang tải |
+| 2026-12-05 | CDS: lần chạy 01:15 giờ Việt Nam lỗi 403 do chưa chấp nhận điều khoản; chạy lại từ 01:17 theo tháng, sau đó đổi cách gửi yêu cầu (theo năm, rồi nhiều yêu cầu cùng lúc) | Xong lúc 02:30 |
+| 2026-12-05 | GEFS vận hành mùa test (206 ngày phát, 0,43 GB, 0 lỗi); giải mã trùng tuyệt đối bộ giải đã kiểm | Xong |
 
 ## Lịch sử phiên bản
 
-**Phiên bản hiện tại: 3.5.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
+**Phiên bản hiện tại: 3.6.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
 
 | Phiên bản | Ngày | Nội dung thay đổi |
 |---|---|---|
+| 3.6 | 2026-12-05 | GEFS vận hành cho mùa test đã tải; GEFS dùng trong mô hình chính; CDS tải xong nhưng không dùng |
 | 3.5 | 2026-12-05 | ERA5 vùng rộng đã đưa vào bảng v3 |
 | 3.4 | 2026-12-05 | Dữ liệu bổ sung: ERA5 vùng rộng và GEFS đã tải, đã kiểm; CDS đang tải; ghi giới hạn khi dùng |
 | 3.3 | 2026-12-05 | Thêm mục dữ liệu bổ sung cho vòng cải thiện (script đã viết, chưa tải) |

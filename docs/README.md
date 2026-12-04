@@ -11,3 +11,4 @@
 | [06_quy_trinh](06_quy_trinh/README.md) | Quy trình làm việc theo vòng (bản nháp) |
 | [plan-update](plan-update/ke_hoach_sau_vong_1.md) | Kế hoạch cập nhật sau từng vòng; mới nhất: [vòng 3](plan-update/ke_hoach_vong_3.md) |
 | [analyst-after-train](analyst-after-train/README.md) | Phân tích sau các vòng huấn luyện |
+| [test](test/README.md) | Giao thức và kết quả test mùa 2020–2025 |

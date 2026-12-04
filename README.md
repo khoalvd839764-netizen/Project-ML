@@ -24,9 +24,13 @@ NCKH/                                     # Gốc dự án
 │   ├── 03_bao_cao_vong1_day_du_2026-12-04.md # Báo cáo gộp vòng 1: dữ liệu và huấn luyện
 │   ├── 04_bao_cao_vong2_2026-12-04.md    # Vòng 2: baseline B4 và LightGBM
 │   ├── 05_bao_cao_vong3_2026-12-04.md    # Vòng 3: M5, M6, LGB2, mốc nguy cơ
+│   ├── 06_bao_cao_huong2_2026-12-05.md   # Hướng 2: gió, độ ẩm quanh tỉnh (LGB3, bị loại)
+│   ├── 07_bao_cao_huong3_2026-12-05.md   # Hướng 3: mưa dự báo GEFS (M9 được chọn, LGB4)
+│   ├── hinh/                             # Hình của các báo cáo (vong1–3, huong2, huong3, test)
 │   ├── bao_cao_tong_hop_3_vong.pdf       # Bản PDF tổng hợp ba vòng
 │   ├── bao_cao_tong_hop_3_vong_v2.pdf    # Bản PDF trình bày lại
-│   └── bao_cao_nhanh_gvhd_2026-12-05.pdf # Báo cáo nhanh gửi giảng viên
+│   ├── bao_cao_nhanh_gvhd_2026-12-05.pdf # Báo cáo nhanh gửi giảng viên
+│   └── bao_cao_nhanh_gvhd_test_2026-12-05.pdf # Báo cáo nhanh: các vòng, hướng, test, bản đồ cơn bão
 ├── docs/                                 # TÀI LIỆU (mục lục: docs/README.md)
 │   ├── 00_khai_niem_thoi_tiet/           # Bão, gió, mưa, địa hình, đơn vị, ngưỡng
 │   ├── 01_khai_niem_cong_nghe/           # Khái niệm học máy, chỉ số, công cụ
@@ -36,7 +40,8 @@ NCKH/                                     # Gốc dự án
 │   ├── 05_tham_khao/                     # Bài báo và bài học rút ra
 │   ├── 06_quy_trinh/                     # Quy trình theo vòng, tiêu chí chạy
 │   ├── plan-update/                      # Kế hoạch cập nhật sau từng vòng
-│   └── analyst-after-train/              # Phân tích sau huấn luyện, gợi ý khắc phục
+│   ├── analyst-after-train/              # Phân tích sau huấn luyện, gợi ý khắc phục
+│   └── test/                             # Giao thức và kết quả test mùa 2020–2025
 ├── skills/                               # QUY TRÌNH LÀM VIỆC LẶP LẠI
 │   ├── lay-du-lieu/                      # Kéo dữ liệu và ghi nhật ký
 │   ├── kiem-tra-ro-ri/                   # Kiểm tra rò rỉ, đánh giá
@@ -54,9 +59,13 @@ NCKH/                                     # Gốc dự án
 │   ├── cao_du_lieu/                      # Tải dữ liệu từ nguồn về data/raw/
 │   │   ├── fetch_raw.py                  # Tải toàn bộ dữ liệu gốc (đã chạy xong)
 │   │   ├── fetch_imerg_sample.py         # Mẫu mưa IMERG theo tỉnh cho bão Kajiki
-│   │   └── fetch_era5_wind_sample.py     # Mẫu gió ERA5 theo tỉnh cho bão Kajiki
+│   │   ├── fetch_era5_wind_sample.py     # Mẫu gió ERA5 theo tỉnh cho bão Kajiki
+│   │   ├── fetch_gefs_du_bao.py          # GEFS dự báo lại 2000–2019 (mùa học)
+│   │   └── fetch_gefs_van_hanh.py        # GEFS vận hành 2020–2025 (mùa test)
 │   ├── xu_ly/                            # Xử lý data/raw/ thành bảng mẫu
 │   │   └── process_data.py               # Tạo bảng mẫu, kiểm tra chất lượng, EDA
+│   ├── huan_luyen/                       # Huấn luyện các vòng và hướng, các kiểm tra ERA5, GEFS
+│   ├── test/                             # Tạo bảng mùa test và chạy test một lần
 │   ├── train.py                          # Huấn luyện (khung chung, chưa chỉnh)
 │   ├── evaluate.py                       # Đánh giá (khung chung, chưa chỉnh)
 │   └── predict.py                        # Dự báo (khung chung, chưa chỉnh)
@@ -81,7 +90,10 @@ NCKH/                                     # Gốc dự án
 │   ├── training_report/                  # Báo cáo kết quả huấn luyện
 │   │   ├── 02_ket_qua_vong1.ipynb
 │   │   ├── 03_ket_qua_vong2.ipynb
-│   │   └── 04_ket_qua_vong3.ipynb
+│   │   ├── 04_ket_qua_vong3.ipynb
+│   │   ├── 06_ket_qua_huong2.ipynb
+│   │   ├── 07_ket_qua_huong3.ipynb
+│   │   └── 08_ket_qua_test.ipynb         # Test 2020–2025: dự báo so với thực tế
 │   └── colab_runner.ipynb                # Chạy dự án trên Google Colab
 ├── experiments/                          # Nhật ký mỗi lần huấn luyện (trống)
 ├── models/                               # Mô hình đã lưu (trống)

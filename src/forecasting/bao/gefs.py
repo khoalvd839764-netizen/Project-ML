@@ -83,7 +83,33 @@ def decode(msg):
             dif = x[1:].copy()
             dif[0] = x[1] - x[0]
             x = np.concatenate([[x[0]], x[0] + np.cumsum(np.cumsum(dif))])
-    return ((ref + x * 2.0 ** e) / 10.0 ** d).reshape(721, 1440)
+    g = sec[3]
+    ni, nj = _u(g[30:34]), _u(g[34:38])
+    if _u(g[12:14]) != 0 or g[71] != 0 or _u(g[46:50]) != 90_000_000 or _u(g[50:54]) != 0:
+        raise ValueError("Lưới không phải kinh vĩ độ đều bắt đầu từ 90°B, 0°Đ")
+    return to_quarter_degree(((ref + x * 2.0 ** e) / 10.0 ** d).reshape(nj, ni))
+
+
+def to_quarter_degree(field):
+    """Đưa trường toàn cầu (từ 90°B xuống, từ 0°Đ sang đông) về lưới 0,25° (721 × 1440) bằng nội suy song tuyến.
+
+    Dùng cho GEFSv11 vận hành (lưới 1°); trường đã ở 0,25° thì giữ nguyên.
+    """
+    nj, ni = field.shape
+    if (nj, ni) == (LAT.size, LON.size):
+        return field
+    lat = np.linspace(90, -90, nj)
+    lon = np.arange(ni) * 360.0 / ni
+    wrapped = np.concatenate([field, field[:, :1]], axis=1)
+    lon = np.append(lon, 360.0)
+    fy = np.interp(-LAT, -lat, np.arange(nj))
+    fx = np.interp(LON, lon, np.arange(ni + 1))
+    y0, x0 = np.floor(fy).astype(int), np.floor(fx).astype(int)
+    y1, x1 = np.minimum(y0 + 1, nj - 1), np.minimum(x0 + 1, ni)
+    wy, wx = (fy - y0)[:, None], (fx - x0)[None, :]
+    top = wrapped[np.ix_(y0, x0)] * (1 - wx) + wrapped[np.ix_(y0, x1)] * wx
+    bottom = wrapped[np.ix_(y1, x0)] * (1 - wx) + wrapped[np.ix_(y1, x1)] * wx
+    return top * (1 - wy) + bottom * wy
 
 
 def six_hour_fields(path):

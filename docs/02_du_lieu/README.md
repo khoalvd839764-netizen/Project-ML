@@ -7,7 +7,7 @@ Thư mục này mô tả dữ liệu của dự án: nguồn, vai trò, cây th�
 | Thứ tự | Tệp | Nội dung chính | Phiên bản |
 |---|---|---|---|
 | 1 | [vai_tro_tep.md](vai_tro_tep.md) | Tệp dữ liệu nào phục vụ việc gì | 3.5 |
-| 2 | [nguon_du_lieu.md](nguon_du_lieu.md) | Nguồn, hạn chế, phạm vi và nhật ký tải | 3.5 |
+| 2 | [nguon_du_lieu.md](nguon_du_lieu.md) | Nguồn, hạn chế, phạm vi và nhật ký tải | 3.6 |
 | 3 | [du_lieu_mau.md](du_lieu_mau.md) | Dòng mẫu của từng tệp | 1.1 |
 | 4 | [tu_dien_bien.md](tu_dien_bien.md) | Ý nghĩa và đơn vị của biến | 3.2 |
 | 5 | [chia_tap.md](chia_tap.md) | Đề xuất train, validation, test | 3.1 |
@@ -37,10 +37,11 @@ Thư mục này mô tả dữ liệu của dự án: nguồn, vai trò, cây th�
 
 ## Lịch sử phiên bản
 
-**Phiên bản hiện tại: 2.8.**
+**Phiên bản hiện tại: 2.9.**
 
 | Phiên bản | Ngày | Nội dung thay đổi |
 |---|---|---|
+| 2.9 | 2026-12-05 | Nguồn dữ liệu: GEFS vận hành cho mùa test, trạng thái CDS |
 | 2.8 | 2026-12-05 | Cập nhật phiên bản bốn tệp theo bảng v3 |
 | 2.7 | 2026-12-05 | Ba tệp cập nhật trạng thái tải và kiểm tra dữ liệu bổ sung |
 | 2.6 | 2026-12-05 | Ba tệp thêm dữ liệu bổ sung (script đã viết, chưa tải) |

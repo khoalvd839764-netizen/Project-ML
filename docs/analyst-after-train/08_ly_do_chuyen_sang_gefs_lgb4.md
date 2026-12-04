@@ -1,6 +1,6 @@
 # Lý do bỏ hướng 2 và hướng 4, chuyển sang GEFS (LGB4)
 
-Lập ngày 2026-12-05. Trạng thái: **LGB4 được nhận so với LGB2; theo luật chọn của vòng 3, mô hình chọn là M9** (logistic, mục 8.8). M9 đạt cả ba mức trên `phan_1` và ở 4/5 cách chia. Giảng viên chưa xem. Chỉ dùng mùa 1998–2019; mùa test 2020–2025 chưa mở.
+Lập ngày 2026-12-05. Trạng thái: **đã chạy test** ([kết quả](../test/02_ket_qua_test.md): M9 BSS 0,223 [0,160; 0,290], đạt ba mức). LGB4 được nhận so với LGB2; theo luật chọn của vòng 3, mô hình chọn là M9 (logistic, mục 8.8). M9 đạt cả ba mức trên `phan_1` và ở 4/5 cách chia. Giảng viên chưa xem. Chỉ dùng mùa 1998–2019; mùa test 2020–2025 chưa mở.
 
 Liên quan: [biến hướng 2](06_bien_huong_2.md), [kế hoạch hướng 2](07_ke_hoach_huan_luyen_huong_2.md), [báo cáo hướng 2](../../reports/06_bao_cao_huong2_2026-12-05.md), [kế hoạch cải thiện](04_ke_hoach_cai_thien_tiep.md).
 
