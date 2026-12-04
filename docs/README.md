@@ -9,4 +9,5 @@
 | [04_bai_toan_va_mo_hinh](04_bai_toan_va_mo_hinh/README.md) | Bài toán, input, output, lựa chọn mô hình |
 | [05_tham_khao](05_tham_khao/tai_lieu_tham_khao.md) | Tài liệu tham khảo |
 | [06_quy_trinh](06_quy_trinh/README.md) | Quy trình làm việc theo vòng (bản nháp) |
-| [plan-update](plan-update/ke_hoach_sau_vong_1.md) | Kế hoạch cập nhật sau kết quả từng vòng |
+| [plan-update](plan-update/ke_hoach_sau_vong_1.md) | Kế hoạch cập nhật sau từng vòng; mới nhất: [vòng 3](plan-update/ke_hoach_vong_3.md) |
+| [analyst-after-train](analyst-after-train/README.md) | Phân tích sau các vòng huấn luyện |
