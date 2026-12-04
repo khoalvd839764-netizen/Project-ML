@@ -72,3 +72,25 @@ huan_luyen:
     pr_auc_tren: 0.95
     bss_khoang_cach_tren: 0.6
     chenh_hoc_kiem_chung: 0.15
+
+# Vòng huấn luyện 2: baseline phụ B4 và LightGBM, so với M3_khi_quyen của vòng 1.
+# Dùng lại bảng, tệp gán phần, nhãn, bootstrap, cách chạy thử và điền thiếu từ mục huan_luyen.
+huan_luyen_vong2:
+  vong1_du_bao: experiments/vong1_20261204_202806/du_bao_kiem_chung.csv.gz
+  moc_chinh: M3_khi_quyen
+  b4:
+    ten: B4
+    bien: [kc_tinh_gan_km, log_kc_tinh_gan, tinh_phuong_vi_sin, tinh_phuong_vi_cos, log_mua_truoc24_tb]
+    C: .inf
+  lightgbm:
+    ten: lightgbm
+    nhom_bien: [M1_bao_mua, M2_dia_hinh, M3_khi_quyen, M4_dat]
+    luoi:
+      num_leaves: [7, 15]
+      min_child_samples: [1000, 200]
+      n_estimators: [100, 300]
+    tham_so_co_dinh:
+      learning_rate: 0.03
+      deterministic: true
+      force_row_wise: true
+      n_jobs: 1
