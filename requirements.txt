@@ -13,3 +13,4 @@ jupyterlab
 # xgboost
 # lightgbm
 # torch
+# cdsapi            # chỉ cần cho scripts/cao_du_lieu/fetch_cds_tren_cao.py

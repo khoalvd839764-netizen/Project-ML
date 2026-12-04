@@ -55,6 +55,52 @@ Các số đếm trên tính từ `interim/danh_sach_bao.csv` và đỉnh ranh g
 
 **Đã chốt (2026-12-04):** vùng 500 km, bản 34 tỉnh (GAUL 2025) làm bản chính, mưa của tỉnh lấy trung bình (phụ: phân vị 90), giữ mọi cường độ. Chi tiết: [input_output.md](../04_bai_toan_va_mo_hinh/input_output.md#3-thời-điểm-dự-báo-và-cơn-bão-được-xét).
 
+## Dữ liệu bổ sung cho vòng cải thiện
+
+Phục vụ [kế hoạch cải thiện tiếp theo](../analyst-after-train/04_ke_hoach_cai_thien_tiep.md). ERA5 vùng rộng đã thành biến hướng 2 trong [bảng v3](xu_ly_du_lieu.md#biến-bổ-sung-bảng-v3), **chưa dùng để huấn luyện**; hai nguồn còn lại chưa xử lý. Script nằm trong `scripts/cao_du_lieu/`.
+
+| Hướng | Dữ liệu | Nguồn | Biến | Vùng, mốc giờ | Script |
+|---|---|---|---|---|---|
+| 2, 3 | ERA5 mặt đất vùng rộng | Earth Engine `ECMWF/ERA5/HOURLY` | Gió u, v 10 m; điểm sương 2 m; nhiệt độ 2 m; khí áp mực biển | 100–120°Đ, 5–35°B, 0,25°; 00, 06, 12, 18 UTC | `fetch_era5_rong.py` |
+| 4 | ERA5 trên cao | Copernicus CDS `reanalysis-era5-pressure-levels` | Độ ẩm riêng `q`; gió `u`, `v` ở 850 và 700 hPa | Như trên | `fetch_cds_tren_cao.py` |
+| 5 | Mưa dự báo | NOAA GEFSv12 reforecast, kho công khai trên AWS | `apcp_sfc`, thành viên đối chứng, bản phát 00 UTC, tới +48 giờ | Toàn cầu, 0,25° | `fetch_gefs_du_bao.py` |
+
+### Trạng thái ngày 2026-12-05
+
+| Dữ liệu | Đã tải, mùa học | Dung lượng | Thêm cho mùa test (ước tính) | Dùng được chưa |
+|---|---|---|---|---|
+| ERA5 vùng rộng | 771/771 ngày, 1998–2019 | 421 MB | 0,14 GB, chưa tải | Được, cho hướng 2 và 3 |
+| ERA5 trên cao | **Đang tải:** 20/136 tháng xong lúc 01:37 giờ Việt Nam | Chưa tổng kết | 0,1–0,2 GB, chưa tải | Chưa; kiểm lại khi tải xong |
+| GEFS | 626/626 ngày phát, 2000–2019 | 3,4 GB | **Không có** trong kho này | Chỉ để khảo sát; chưa đưa vào mô hình cuối được |
+
+### Kết quả kiểm tra (đoạn mã tạm, chưa đưa vào `scripts/`)
+
+| Dữ liệu | Đã kiểm | Kết quả |
+|---|---|---|
+| ERA5 vùng rộng, mọi tệp | Danh sách ngày (ngày chứa `t` và `t − 12` giờ); dung lượng và mã kiểm tra với `manifest.csv`; biến, giờ, lưới 121 × 81; ô thiếu; trường hằng, trường lặp | Đạt: không thiếu, không thừa, không ô `-9999` hay NaN |
+| ERA5 vùng rộng, mọi tệp | So với `era5_luoi/` ở phần chồng nhau (4 biến chung, 4 mốc giờ, 771 ngày) | Trùng từng giá trị |
+| ERA5 vùng rộng | Khoảng giá trị | Gió u, v: −29,7 đến 30,8 m/s; điểm sương 229,7–303,5 K; nhiệt độ 233,3–316,1 K; khí áp mực biển 963–1069 hPa |
+| GEFS, mọi tệp | Danh sách ngày phát; dung lượng và mã với `manifest.csv`; từng bản tin GRIB2 trọn vẹn, đúng ngày phát 00 UTC, lưới toàn cầu 1440 × 721; khớp tệp `.idx` | Đạt, 10.021 bản tin, đủ các khung tới +48 giờ |
+| GEFS, 81 tệp lấy mẫu | Giải nén giá trị | Không âm; lớn nhất một khung ở 100–120°Đ, 5–35°B là 265,6 mm; khung 3 giờ không vượt khung 6 giờ chứa nó quá 0,1 mm |
+| GEFS, 81 tệp lấy mẫu | Mưa 24 giờ trung bình hộp 8–24°B, 102–110°Đ so với IMERG cùng ngày | Trung bình 11,5 và 10,7 mm; tương quan 0,93. Chỉ để kiểm đúng ngày, đúng vùng, **không** phải đánh giá khả năng dự báo theo tỉnh |
+| ERA5 trên cao, 4 tệp đã xong | Mã với `manifest.csv`; đủ ngày, giờ; lưới 121 × 81; hai mức; ô thiếu | Đạt. `q` 850 hPa tối đa 0,021 kg/kg; gió trong khoảng −35 đến 28 m/s |
+
+### Cần biết trước khi dùng
+
+- Khí áp mực biển trên 1035 hPa xuất hiện ở 145 ngày, giá trị lớn nhất nằm trên cao nguyên phía tây bắc vùng (khoảng 32°B, 101°Đ). Ở núi cao, khí áp quy về mực biển là số ngoại suy, không nên dùng làm biến.
+- ERA5 vùng rộng chỉ có ngày chứa `t` và `t − 12` giờ: 137 trong 2.069 thời điểm không có ngày `t − 24` giờ. Biến biến đổi theo thời gian chỉ nên dùng khoảng 12 giờ.
+- Một tệp GEFS (ngày 2013-11-09) có 5 bản tin lặp, giá trị giống hệt.
+- Tệp `.idx` của GEFS không ghi vào `manifest.csv`.
+- `.venv` **chưa có thư viện đọc NetCDF và GRIB2**. Lần kiểm này đọc NetCDF bằng thư viện có sẵn trong máy và giải nén GRIB2 bằng đoạn mã tạm; muốn xử lý chính thức phải cài thư viện.
+- Khi tải theo năm, tệp `*_gop.nc` chứa **dư ngày** (CDS lấy mọi tổ hợp tháng và ngày), nên tải nhiều hơn khoảng 4 lần. Mã xử lý phải đọc được cả hai kiểu tệp và chỉ lấy đúng `t`, `t − 12` giờ.
+- CDS cho độ ẩm riêng `q`, còn mã vòng 3 (`UpperAtmosphere`, nhóm M7) đang chờ độ ẩm tương đối: phải sửa trước khi làm hướng 4.
+- GEFS reforecast: kiểm ngày 2026-12-05 với tệp ngày 14/9, có ở 2000 và 2019, không có ở 1999 và 2020. Thiếu mùa 1998–1999 và toàn bộ mùa test.
+- Ngày phát GEFS chọn là bản 00 UTC mới nhất đã có tại thời điểm dự báo, giả định phát hành trễ 6 giờ (giả định của dự án, chưa kiểm).
+- Không dùng ERA5 sau thời điểm dự báo thay cho dự báo: đó là rò rỉ.
+- Dữ liệu gốc mùa 2020–2025 chỉ tải khi dùng `--mua-test`; không xử lý hay xem trước cổng test.
+- `fetch_era5_upper.py` cũ lấy trên cao từ Earth Engine, nguồn đó không đủ ngày; thay bằng bản CDS.
+- Điều khoản sử dụng của CDS đã được người thực hiện chấp nhận trên trang CDS; yêu cầu trích dẫn của CDS và GEFS **chưa đọc**.
+
 ## Nhật ký tải
 
 Chi tiết từng tệp (thời điểm, dung lượng, mã kiểm tra) ghi tự động vào `data/raw/manifest.csv`.
@@ -70,13 +116,18 @@ Chi tiết từng tệp (thời điểm, dung lượng, mã kiểm tra) ghi tự
 | 2026-12-04 | Địa hình 94/128 ô; mưa, gió, độ ẩm đất hàng loạt và phần lớn trạm chưa tải | Tạm dừng, sau đó tải tiếp |
 | 2026-12-04 | `scripts/fetch_raw.py` tải toàn bộ, xong lúc 17:19 giờ Việt Nam: 7.908/7.908 việc, 0 lỗi. Địa hình 128/128 ô; IMERG, ERA5, ERA5-Land mỗi nguồn 2.238 ngày; trạm 1.066 việc, trong đó 69 tệp ISD máy chủ không có (`.404`) | Xong |
 | 2026-12-04 | Kiểm tra sau tải: dung lượng và mã kiểm tra khớp `manifest.csv`; mọi giờ IMERG đủ 2 ảnh; 41 ngày (2025-10-01 đến 2025-12-06) có ảnh bản tạm. Kiểm bằng đoạn mã tạm, chưa đưa vào `scripts/` | Xong |
+| 2026-12-05 | Tải ERA5 vùng rộng (771 ngày) và GEFS (626 ngày phát), kiểm tra sau tải | Xong |
+| 2026-12-05 | CDS: lần chạy 01:15 giờ Việt Nam lỗi 403 do chưa chấp nhận điều khoản; chạy lại từ 01:17 theo tháng, sau đó đổi cách gửi yêu cầu (theo năm, rồi nhiều yêu cầu cùng lúc) | Đang tải |
 
 ## Lịch sử phiên bản
 
-**Phiên bản hiện tại: 3.2.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
+**Phiên bản hiện tại: 3.5.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
 
 | Phiên bản | Ngày | Nội dung thay đổi |
 |---|---|---|
+| 3.5 | 2026-12-05 | ERA5 vùng rộng đã đưa vào bảng v3 |
+| 3.4 | 2026-12-05 | Dữ liệu bổ sung: ERA5 vùng rộng và GEFS đã tải, đã kiểm; CDS đang tải; ghi giới hạn khi dùng |
+| 3.3 | 2026-12-05 | Thêm mục dữ liệu bổ sung cho vòng cải thiện (script đã viết, chưa tải) |
 | 3.2 | 2026-12-04 | Bỏ đảo xa phía nam khỏi phép đo (số mẫu mới) và đưa địa hình, ERA5, độ ẩm đất vào bảng mẫu |
 | 3.1 | 2026-12-04 | Đổi đường dẫn script sang `scripts/cao_du_lieu/` và `scripts/xu_ly/` |
 | 3.0 | 2026-12-04 | Theo vùng 500 km và các quyết định vòng 0 |

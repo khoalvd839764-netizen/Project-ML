@@ -199,14 +199,34 @@ Mã theo [tiêu chí chạy](../06_quy_trinh/tieu_chi_chay.md#4-b-dữ-liệu).
 
 Chạy thử 20 cơn thêm `--thu`; xem tiến độ từ terminal khác thêm `--theo-doi`.
 
-Xem dữ liệu gốc và bảng mẫu bằng bảng, bản đồ: [01_xem_du_lieu.ipynb](../../notebooks/01_xem_du_lieu.ipynb).
+Xem dữ liệu gốc và bảng mẫu bằng bảng, bản đồ: [01_xem_du_lieu.ipynb](../../notebooks/data_process/01_xem_du_lieu.ipynb).
+
+## Biến bổ sung (bảng v3)
+
+Chạy sau khi đã có bảng v2 và dữ liệu `data/raw/era5rong_luoi/`:
+
+```bash
+.venv/bin/python scripts/xu_ly/them_bien_huong2.py
+```
+
+| Mục | Giá trị |
+|---|---|
+| Bảng ra | `data/processed/bang_mau_1998_2019_v3.csv.gz` (kèm `.json`); không ghi đè bảng cũ |
+| Cỡ | 70.754 dòng như v2; 56 → 71 cột; biến mới không có ô thiếu |
+| Thêm | 9 biến `h2_*` và 6 biến đối chứng `h2c_*` ([định nghĩa](../analyst-after-train/06_bien_huong_2.md)) |
+| Chạy lại | Nội dung giải nén giống hệt; mã băm tệp nén trùng khi giữ cùng tên tệp ra |
+| Kiểm thử | `tests/test_bien_huong2.py`: chỉ đọc `t` và `t − 12` giờ, đúng dấu, chặn mùa test |
+| Xem bằng hình | [05_xu_ly_du_lieu_bo_sung.ipynb](../../notebooks/data_process/05_xu_ly_du_lieu_bo_sung.ipynb) |
+
+Chưa huấn luyện mô hình nào trên bảng v3. Dữ liệu CDS và GEFS chưa được xử lý.
 
 ## Lịch sử phiên bản
 
-**Phiên bản hiện tại: 1.2.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
+**Phiên bản hiện tại: 1.3.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
 
 | Phiên bản | Ngày | Nội dung thay đổi |
 |---|---|---|
+| 1.3 | 2026-12-05 | Thêm bước tạo biến bổ sung (bảng v3), đổi đường dẫn notebook |
 | 1.2 | 2026-12-04 | Bỏ đảo xa phía nam khỏi phép đo (số mẫu mới) và đưa địa hình, ERA5, độ ẩm đất vào bảng mẫu |
 | 1.1 | 2026-12-04 | Dẫn tới notebook xem dữ liệu |
 | 1.0 | 2026-12-04 | Bản đầu tiên: các bước xử lý, lý do, ví dụ trước và sau |

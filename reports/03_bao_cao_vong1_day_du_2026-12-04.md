@@ -265,4 +265,4 @@ Hệ số lớn nhất thuộc về khoảng cách tới bờ, khoảng cách t�
 | Mã commit của lượt huấn luyện | `44e3de9` |
 | Kết quả lượt chạy | `experiments/vong1_20261204_202806` (không đưa lên git) |
 
-Xem chi tiết và tự chọn cơn bão: [notebook kết quả](../notebooks/02_ket_qua_vong1.ipynb). Đề xuất đề tài: [tổng quan](00_tong_quan.md). Tiêu chí đánh giá: [tiêu chí chạy](../docs/06_quy_trinh/tieu_chi_chay.md).
+Xem chi tiết và tự chọn cơn bão: [notebook kết quả](../notebooks/training_report/02_ket_qua_vong1.ipynb). Đề xuất đề tài: [tổng quan](00_tong_quan.md). Tiêu chí đánh giá: [tiêu chí chạy](../docs/06_quy_trinh/tieu_chi_chay.md).

@@ -64,12 +64,25 @@ Bão Kajiki, tỉnh Hà Tĩnh, dự báo lúc 06 giờ UTC (13 giờ Việt Nam)
 
 Số mưa tính thử từ lưới đã tải, lấy các ô có tâm nằm trong tỉnh. Khoảng cách và mưa trong bảng tính theo đa giác bản 2015; Hà Tĩnh không sáp nhập năm 2025, nhưng chưa tính lại theo bản 2025 đang dùng. Với mốc 100 mm thì dòng này có nhãn 1. `R*` chính thức **chưa chốt**; cách lấy mưa của tỉnh và ranh giới đã chốt ở [input_output.md](../04_bai_toan_va_mo_hinh/input_output.md).
 
+## Dữ liệu bổ sung (chưa dùng trong mô hình)
+
+| Thư mục trong `data/raw/` | Câu hỏi muốn trả lời | Nhắm vào điểm yếu | Trạng thái 2026-12-05 |
+|---|---|---|---|
+| `era5rong_luoi/` | Ngoài biển có luồng ẩm đang vào tỉnh không; phía bắc có không khí lạnh không | Tỉnh xa tâm bão; mưa mới bắt đầu | Đã tải, đã kiểm; đã thành biến ở bảng v3 |
+| `era5_tren_cao_cds/` | Trên cao ẩm hay khô; gió đưa ẩm đi đâu | Như trên | Đang tải |
+| `gefs_du_bao/` | Mô hình số trị dự báo ngày tới mưa bao nhiêu | Mưa mới bắt đầu; chỉ có 2000–2019 | Đã tải, đã kiểm |
+
+Các câu trong cột giữa là **giả thuyết** về ích lợi. Chi tiết nguồn: [nguon_du_lieu.md](nguon_du_lieu.md#dữ-liệu-bổ-sung-cho-vòng-cải-thiện).
+
 ## Lịch sử phiên bản
 
-**Phiên bản hiện tại: 3.2.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
+**Phiên bản hiện tại: 3.5.** Mỗi lần sửa nội dung phải tăng số phiên bản, cập nhật dòng này và thêm một dòng vào đầu bảng.
 
 | Phiên bản | Ngày | Nội dung thay đổi |
 |---|---|---|
+| 3.5 | 2026-12-05 | ERA5 vùng rộng đã thành biến ở bảng v3 |
+| 3.4 | 2026-12-05 | Trạng thái tải của dữ liệu bổ sung |
+| 3.3 | 2026-12-05 | Thêm vai trò của dữ liệu bổ sung (chưa tải) |
 | 3.2 | 2026-12-04 | Bỏ đảo xa phía nam khỏi phép đo (số mẫu mới) và đưa địa hình, ERA5, độ ẩm đất vào bảng mẫu |
 | 3.1 | 2026-12-04 | Bảng ghép đợt 1 đã tạo |
 | 3.0 | 2026-12-04 | Theo vùng 500 km và ranh giới 34 tỉnh |

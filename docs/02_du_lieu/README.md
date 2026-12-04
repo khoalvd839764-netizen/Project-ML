@@ -6,13 +6,13 @@ Thư mục này mô tả dữ liệu của dự án: nguồn, vai trò, cây th�
 
 | Thứ tự | Tệp | Nội dung chính | Phiên bản |
 |---|---|---|---|
-| 1 | [vai_tro_tep.md](vai_tro_tep.md) | Tệp dữ liệu nào phục vụ việc gì | 3.2 |
-| 2 | [nguon_du_lieu.md](nguon_du_lieu.md) | Nguồn, hạn chế, phạm vi và nhật ký tải | 3.2 |
+| 1 | [vai_tro_tep.md](vai_tro_tep.md) | Tệp dữ liệu nào phục vụ việc gì | 3.5 |
+| 2 | [nguon_du_lieu.md](nguon_du_lieu.md) | Nguồn, hạn chế, phạm vi và nhật ký tải | 3.5 |
 | 3 | [du_lieu_mau.md](du_lieu_mau.md) | Dòng mẫu của từng tệp | 1.1 |
 | 4 | [tu_dien_bien.md](tu_dien_bien.md) | Ý nghĩa và đơn vị của biến | 3.2 |
 | 5 | [chia_tap.md](chia_tap.md) | Đề xuất train, validation, test | 3.1 |
-| 6 | [cay_thu_muc.md](cay_thu_muc.md) | Mỗi thư mục trong `data/` chứa gì, các đuôi tệp | 1.5 |
-| 7 | [xu_ly_du_lieu.md](xu_ly_du_lieu.md) | Xử lý dữ liệu làm gì, vì sao, ví dụ trước và sau | 1.2 |
+| 6 | [cay_thu_muc.md](cay_thu_muc.md) | Mỗi thư mục trong `data/` chứa gì, các đuôi tệp | 1.8 |
+| 7 | [xu_ly_du_lieu.md](xu_ly_du_lieu.md) | Xử lý dữ liệu làm gì, vì sao, ví dụ trước và sau | 1.3 |
 
 ## Cần tìm gì thì mở tệp nào
 
@@ -37,10 +37,13 @@ Thư mục này mô tả dữ liệu của dự án: nguồn, vai trò, cây th�
 
 ## Lịch sử phiên bản
 
-**Phiên bản hiện tại: 2.5.**
+**Phiên bản hiện tại: 2.8.**
 
 | Phiên bản | Ngày | Nội dung thay đổi |
 |---|---|---|
+| 2.8 | 2026-12-05 | Cập nhật phiên bản bốn tệp theo bảng v3 |
+| 2.7 | 2026-12-05 | Ba tệp cập nhật trạng thái tải và kiểm tra dữ liệu bổ sung |
+| 2.6 | 2026-12-05 | Ba tệp thêm dữ liệu bổ sung (script đã viết, chưa tải) |
 | 2.5 | 2026-12-04 | Cập nhật phiên bản các tệp theo bảng mẫu mới |
 | 2.4 | 2026-12-04 | `xu_ly_du_lieu.md` thêm liên kết notebook |
 | 2.3 | 2026-12-04 | Thêm `xu_ly_du_lieu.md` |

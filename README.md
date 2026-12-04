@@ -23,7 +23,10 @@ NCKH/                                     # Gốc dự án
 │   ├── 00_tong_quan.md                   # Đề xuất gửi giảng viên
 │   ├── 03_bao_cao_vong1_day_du_2026-12-04.md # Báo cáo gộp vòng 1: dữ liệu và huấn luyện
 │   ├── 04_bao_cao_vong2_2026-12-04.md    # Vòng 2: baseline B4 và LightGBM
-│   └── 05_bao_cao_vong3_2026-12-04.md    # Vòng 3: M5, M6, LGB2, mốc nguy cơ
+│   ├── 05_bao_cao_vong3_2026-12-04.md    # Vòng 3: M5, M6, LGB2, mốc nguy cơ
+│   ├── bao_cao_tong_hop_3_vong.pdf       # Bản PDF tổng hợp ba vòng
+│   ├── bao_cao_tong_hop_3_vong_v2.pdf    # Bản PDF trình bày lại
+│   └── bao_cao_nhanh_gvhd_2026-12-05.pdf # Báo cáo nhanh gửi giảng viên
 ├── docs/                                 # TÀI LIỆU (mục lục: docs/README.md)
 │   ├── 00_khai_niem_thoi_tiet/           # Bão, gió, mưa, địa hình, đơn vị, ngưỡng
 │   ├── 01_khai_niem_cong_nghe/           # Khái niệm học máy, chỉ số, công cụ
@@ -71,8 +74,15 @@ NCKH/                                     # Gốc dự án
 │       └── utils.py                      # Đọc cấu hình, đặt seed, thư mục chạy
 ├── configs/                              # CẤU HÌNH
 │   └── base.yaml                         # Tham số dùng chung (khung chung)
-├── notebooks/                            # Khám phá dữ liệu
-│   └── 01_xem_du_lieu.ipynb              # Xem dữ liệu gốc, bảng mẫu, bản đồ, EDA (mùa 1998–2019)
+├── notebooks/                            # Sổ tay xem dữ liệu và kết quả
+│   ├── data_process/                     # Dữ liệu và xử lý
+│   │   ├── 01_xem_du_lieu.ipynb          # Xem dữ liệu gốc, bảng mẫu, bản đồ, EDA (mùa 1998–2019)
+│   │   └── 05_xu_ly_du_lieu_bo_sung.ipynb # Biến độ ẩm, gió xung quanh tỉnh (bảng v3)
+│   ├── training_report/                  # Báo cáo kết quả huấn luyện
+│   │   ├── 02_ket_qua_vong1.ipynb
+│   │   ├── 03_ket_qua_vong2.ipynb
+│   │   └── 04_ket_qua_vong3.ipynb
+│   └── colab_runner.ipynb                # Chạy dự án trên Google Colab
 ├── experiments/                          # Nhật ký mỗi lần huấn luyện (trống)
 ├── models/                               # Mô hình đã lưu (trống)
 ├── results/                              # KẾT QUẢ (trống)
