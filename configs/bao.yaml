@@ -126,3 +126,45 @@ huan_luyen_vong3:
   chan_doan:
     mua_it_mm: 5.0
     moc_bat: 0.2
+
+# Biến hướng 2 (docs/analyst-after-train/06_bien_huong_2.md). Các mốc chọn trước khi xem kết quả, không dò.
+huong2:
+  ban_kinh_km: 300                        # vùng gần quanh tâm tỉnh
+  vanh_km: [100, 600]                     # vành tính dòng ẩm đi vào
+  cung_do:                                # phương vị từ tâm tỉnh, độ
+    dong: [45, 135]
+    nam: [135, 225]
+    tay: [225, 315]
+
+# Vòng huấn luyện hướng 2 (docs/analyst-after-train/07_ke_hoach_huan_luyen_huong_2.md).
+huan_luyen_huong2:
+  bang: data/processed/bang_mau_1998_2019_v3.csv.gz
+  vong3_du_bao: experiments/vong3_20261204_223439/du_bao_kiem_chung.csv.gz
+  bien_h2:
+    - h2_am_300
+    - h2_am_300_d12
+    - h2_vao_dong
+    - h2_vao_nam
+    - h2_vao_tay
+    - h2_vao_d12
+    - h2_hoi_tu_300
+    - h2_hoi_tu_300_d12
+    - h2_leo_nui
+  bien_h2c:
+    - h2c_am_300
+    - h2c_vao_dong
+    - h2c_vao_nam
+    - h2c_vao_tay
+    - h2c_hoi_tu_300
+    - h2c_leo_nui
+  nhan_lgb3:
+    so_cach_chia_tot_hon: 4
+  ba_muc:
+    moc_canh_bao: 0.2
+    tinh_xa_km: 500
+    bat_tinh_xa_it_nhat: 0.35
+    mua_it_mm: 5.0
+    bat_mua_it_it_nhat: 0.20
+    canh_bao_dung_it_nhat: 0.35
+  moc_rieng_phu:
+    buoc: 0.01
