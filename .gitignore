@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .env
 .vscode/
+.vscode-ctags
 
 # Dữ liệu, mô hình, kết quả lớn: không đưa lên git
 data/raw/**

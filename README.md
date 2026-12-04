@@ -22,7 +22,8 @@ NCKH/                                     # Gốc dự án
 ├── reports/                              # BÁO CÁO (nên đọc trước)
 │   ├── 00_tong_quan.md                   # Đề xuất gửi giảng viên
 │   ├── 03_bao_cao_vong1_day_du_2026-12-04.md # Báo cáo gộp vòng 1: dữ liệu và huấn luyện
-│   └── 04_bao_cao_vong2_2026-12-04.md    # Vòng 2: baseline B4 và LightGBM
+│   ├── 04_bao_cao_vong2_2026-12-04.md    # Vòng 2: baseline B4 và LightGBM
+│   └── 05_bao_cao_vong3_2026-12-04.md    # Vòng 3: M5, M6, LGB2, mốc nguy cơ
 ├── docs/                                 # TÀI LIỆU (mục lục: docs/README.md)
 │   ├── 00_khai_niem_thoi_tiet/           # Bão, gió, mưa, địa hình, đơn vị, ngưỡng
 │   ├── 01_khai_niem_cong_nghe/           # Khái niệm học máy, chỉ số, công cụ
